@@ -72,6 +72,12 @@ async function main() {
 
   const hookEvent = data.hook_event_name || 'Stop';
 
+  // 权限弹窗由 PermissionRequest hook 处理，这里不重复发卡、不重复挂起
+  if (hookEvent === 'Notification' && data.notification_type === 'permission_prompt') {
+    process.exit(0);
+    return;
+  }
+
   const machineId = getMachineId();
   const sessionId = data.session_id || '';
   const cwd = data.cwd || process.cwd();
@@ -116,7 +122,9 @@ async function main() {
     type: hookEvent === 'Stop' ? 'stop' : 'permission',
     machineId,
     sessionId: data.session_id || '',
-    hookEvent
+    hookEvent,
+    cardContent,
+    pid: process.pid
   });
 
   if (config.app.enabled && config.app.appId) {

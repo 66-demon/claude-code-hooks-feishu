@@ -1,7 +1,7 @@
 {
   "name": "claude-code-hooks-feishu",
-  "version": "4.0.0",
-  "description": "飞书双向交互 + 消息队列 + 多机多会话路由 for Claude Code",
+  "version": "4.0.1",
+  "description": "飞书双向交互 + 消息队列 + 多机多会话路由 for Claude Code（改进版：PermissionRequest 权限确认、卡片变暗、IPC 目录固定）",
   "bin": {
     "claude-code-hooks-feishu": "bin/cli.js"
   },
@@ -12,12 +12,16 @@
     "notification",
     "lark"
   ],
-  "author": "Tigerdwgth <q2w3er5t6tty7@sina.com>",
+  "author": "66-demon <3167769749@qq.com>",
+  "contributors": [
+    "Tigerdwgth <q2w3er5t6tty7@sina.com> (upstream author)"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Tigerdwgth/claude-code-hooks-feishu.git"
+    "url": "git+https://github.com/66-demon/claude-code-hooks-feishu.git"
   },
+  "homepage": "https://github.com/66-demon/claude-code-hooks-feishu#readme",
   "scripts": {
     "test": "node --test tests/*.test.js"
   },

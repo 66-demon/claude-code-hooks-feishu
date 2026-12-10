@@ -93,7 +93,7 @@ async function main() {
 
   const srcRoot = path.resolve(__dirname, '..');
   // 复制 hooks
-  for (const f of ['notify.js', 'guard.js', 'interactive.js', 'format-python.sh', 'code-review.sh', 'fix-write-path.js']) {
+  for (const f of ['notify.js', 'guard.js', 'interactive.js', 'permission.js', 'format-python.sh', 'code-review.sh', 'fix-write-path.js']) {
     const src = path.join(srcRoot, 'hooks', f);
     const dst = path.join(hooksDir, f);
     if (fs.existsSync(src)) {
@@ -205,6 +205,19 @@ async function main() {
           hooks: [{ type: 'command', command: nodeCmd('interactive.js') }]
         });
       }
+    }
+  }
+
+  if (config.hooks.interactive) {
+    // 权限请求：展示真实操作 + Claude Code 给出的真实选项，选择结果回传 decision
+    if (!claudeSettings.hooks.PermissionRequest) claudeSettings.hooks.PermissionRequest = [];
+    const existingPerm = claudeSettings.hooks.PermissionRequest.find(h =>
+      h.hooks?.some(hh => hh.command?.includes('permission.js'))
+    );
+    if (!existingPerm) {
+      claudeSettings.hooks.PermissionRequest.push({
+        hooks: [{ type: 'command', command: nodeCmd('permission.js'), timeout: 1800 }]
+      });
     }
   }
 

@@ -136,7 +136,19 @@ async function main() {
   }
   if (config.webhook.enabled && config.webhook.url) {
     try {
-      const payload = { msg_type: 'interactive', card: JSON.parse(cardContent) };
+      // webhook 自定义机器人不支持卡片交互回调，
+      // 点击按钮会报"该应用尚未配置卡片交互功能"，
+      // 所以 webhook 只发送不带按钮的通知卡片，引导用户去私聊操作
+      const { buildCardPayload } = require('../lib/feishu-webhook');
+      const payload = buildCardPayload({
+        type: 'danger_blocked',
+        cwd,
+        fields: [
+          { label: '命令', value: command },
+          { label: '匹配规则', value: matched },
+          { label: '操作说明', value: '请在飞书私聊中点击卡片按钮进行允许/拒绝操作' }
+        ]
+      });
       await sendWebhook(config.webhook.url, payload, config.webhook.secret);
     } catch (e) {
       console.error('[guard] Webhook send failed:', e.message);

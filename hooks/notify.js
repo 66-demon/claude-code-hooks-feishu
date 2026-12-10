@@ -44,6 +44,9 @@ async function main() {
 
   const hookEvent = data.hook_event_name || 'Stop';
 
+  // 权限弹窗交给 PermissionRequest hook 处理（它能拿到真实可选项），这里不重复发卡
+  if (hookEvent === 'Notification' && data.notification_type === 'permission_prompt') return;
+
   // 工具调用失败不发通知
   if (hookEvent === 'PostToolUseFailure') return;
 
