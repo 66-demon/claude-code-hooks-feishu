@@ -1,0 +1,43 @@
+{
+  "name": "claude-code-hooks-feishu",
+  "version": "4.0.0",
+  "description": "飞书双向交互 + 消息队列 + 多机多会话路由 for Claude Code",
+  "bin": {
+    "claude-code-hooks-feishu": "bin/cli.js"
+  },
+  "keywords": [
+    "claude-code",
+    "feishu",
+    "hooks",
+    "notification",
+    "lark"
+  ],
+  "author": "Tigerdwgth <q2w3er5t6tty7@sina.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tigerdwgth/claude-code-hooks-feishu.git"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "hooks/",
+    "lib/",
+    "packages/server/index.js",
+    "packages/server/auth.js",
+    "packages/server/relay.js",
+    "packages/server/package.json",
+    "packages/server/frontend/dist/",
+    "packages/server/frontend/README.md",
+    "marketplace.json"
+  ],
+  "dependencies": {
+    "@larksuiteoapi/node-sdk": "^1.59.0",
+    "node-pty": "^1.1.0"
+  }
+}

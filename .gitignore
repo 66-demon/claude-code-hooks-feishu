@@ -1,0 +1,9 @@
+node_modules/
+config.json
+*.log
+*.pid
+sessions/
+.env
+.DS_Store
+packages/server/frontend/node_modules/
+packages/server/dist/
